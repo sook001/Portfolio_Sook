@@ -1,0 +1,27 @@
+# ค่าจริงของ Firebase (ใช้ firebase-config.example.js เป็นแบบแทน)
+projects/daily-check/firebase-config.js
+
+# ข้อมูลส่วนตัวที่ DeskBuddy สร้างตอนรัน (การตั้งค่า สถิติเวลาเล่น และ log)
+projects/deskbuddy/config.json
+projects/deskbuddy/data/
+
+# ไฟล์ที่ Python สร้างเอง
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# ไฟล์ลับทั่วไป
+.env
+.env.*
+
+# ไฟล์ของโปรแกรมแก้โค้ดและระบบปฏิบัติการ
+.vscode/
+.claude/
+Thumbs.db
+desktop.ini
+.DS_Store
+
+# หน้าเลือกรูป (ไฟล์ส่งงานและภาพย่อ ไม่ต้องขึ้นเว็บ)
+tools/art-picks*.json
+tools/.picker-cache/
