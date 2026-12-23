@@ -72,7 +72,7 @@ const openLb = (el) => {
 document.querySelectorAll(".shot, [data-demo]").forEach((el) => el.addEventListener("click", () => openLb(el)));
 lb.querySelector("[data-lb-close]").addEventListener("click", () => lb.close());
 lb.addEventListener("click", (e) => { if (e.target === lb) lb.close(); });
-lb.addEventListener("close", () => { media.innerHTML = ""; });
+lb.addEventListener("close", () => { if (!lb.open) media.innerHTML = ""; });
 
 // Gallery filters, with a count on each button
 const filterBtns = document.querySelectorAll("[data-filter]");

@@ -15,7 +15,8 @@ Then open `http://localhost:8000`. Serving over HTTP is recommended so the embed
 
 ## Project layout
 
-- `index.html`, `styles.css`, `portfolio.js` — portfolio and preview controls
+- `index.html`, `gallery.html`, `404.html`, `styles.css`, `portfolio.js` — portfolio, full gallery, not-found page, and shared styles/scripts
+- `Image/`, `Video/` — artwork, video posters, and animations
 - `Pic/` — profile and project-card images
 - `demos/hoshimachi/` — copied Hoshimachi Suisei website and its CSS/JavaScript
 - `demos/nanahoshi/` — copied Nanahoshi Nana website and its CSS/JavaScript/images
