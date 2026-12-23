@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#BD1514">
+  <title>ชมรมซ่อมคอม IT · สมาชิกและเช็คชื่อ</title>
+
+  <!-- Bootstrap 5 และ Bootstrap Icons ผ่าน CDN -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+
+  <!-- ฟอนต์ Sarabun จาก Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@400;600;700&display=swap" rel="stylesheet">
+
+  <!-- ไฟล์ตกแต่งของระบบ -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- ===== แถบด้านบน (Navbar) ===== -->
+  <nav class="app-bar">
+    <div class="container d-flex align-items-center justify-content-between">
+      <div class="d-flex align-items-center gap-2">
+        <img src="logo.png" class="logo" alt="โลโก้ชมรม">
+        <div>
+          <h1>ชมรมซ่อมคอม IT</h1>
+          <small id="countText"></small>
+        </div>
+      </div>
+      <div class="d-flex gap-2">
+        <!-- ปุ่มเพิ่มสมาชิก (จอใหญ่) -->
+        <button class="btn btn-accent d-none d-md-inline-flex align-items-center gap-1 px-3" id="btnAdd">
+          <i class="bi bi-plus-lg"></i> เพิ่มสมาชิก
+        </button>
+        <!-- เมนู Import / Export -->
+        <div class="dropdown">
+          <button class="btn btn-glass" data-bs-toggle="dropdown" aria-label="เมนูไฟล์">
+            <i class="bi bi-three-dots-vertical d-md-none"></i>
+            <span class="d-none d-md-inline"><i class="bi bi-folder2-open me-1"></i>ไฟล์</span>
+          </button>
+          <ul class="dropdown-menu dropdown-menu-end">
+            <li><label class="dropdown-item mb-0" for="importFile" role="button"><i class="bi bi-upload me-2"></i>Import JSON (รายชื่อ หรือ เช็คชื่อ)</label></li>
+            <li><button class="dropdown-item" id="btnExport"><i class="bi bi-download me-2"></i>Export รายชื่อ (members.json)</button></li>
+            <li><button class="dropdown-item" id="btnExportAtt"><i class="bi bi-calendar-check me-2"></i>Export เช็คชื่อ (attendance.json)</button></li>
+          </ul>
+        </div>
+        <input type="file" id="importFile" accept=".json" class="d-none">
+      </div>
+    </div>
+    <!-- แท็บสลับหน้า สมาชิก / เช็คชื่อ -->
+    <div class="container">
+      <div class="view-tabs" role="tablist" aria-label="เลือกหน้า">
+        <button class="view-tab" role="tab" data-view="members" aria-selected="true"><i class="bi bi-people-fill me-1"></i>สมาชิก</button>
+        <button class="view-tab" role="tab" data-view="attendance" aria-selected="false"><i class="bi bi-calendar-check me-1"></i>เช็คชื่อประจำวัน</button>
+      </div>
+    </div>
+  </nav>
+
+  <main class="container">
+    <!-- ================= หน้า 1: จัดการสมาชิก ================= -->
+    <section id="viewMembers">
+    <!-- ===== ค้นหา และกรองตามตำแหน่ง ===== -->
+    <div class="search-card mb-3">
+      <div class="search-box">
+        <i class="bi bi-search"></i>
+        <input type="search" id="searchInput" class="form-control" placeholder="ค้นหาชื่อ หรือรหัสนักศึกษา">
+      </div>
+      <!-- select ถูกซ่อนไว้ ใช้เก็บค่าตัวกรอง ชิปด้านล่างเป็นตัวเลือก -->
+      <select id="positionFilter" class="d-none">
+        <option value="">ทั้งหมด</option>
+        <option value="ประธาน">ประธาน</option>
+        <option value="รองประธาน">รองประธาน</option>
+        <option value="สมาชิก">สมาชิก</option>
+      </select>
+      <div class="filter-label">ตำแหน่ง</div>
+      <div class="chips" id="positionChips">
+        <button class="chip active" data-value="">ทั้งหมด</button>
+        <button class="chip" data-value="ประธาน">ประธาน</button>
+        <button class="chip" data-value="รองประธาน">รองประธาน</button>
+        <button class="chip" data-value="สมาชิก">สมาชิก</button>
+      </div>
+
+      <!-- หมวดหมู่สถานะ: ใช้งาน / พ้นสภาพ (ตัวเลขในวงเล็บคือจำนวนคน) -->
+      <select id="statusFilter" class="d-none">
+        <option value="">ทุกสถานะ</option>
+        <option value="ใช้งาน">ใช้งาน</option>
+        <option value="พ้นสภาพ">พ้นสภาพ</option>
+      </select>
+      <div class="filter-label">สถานะ</div>
+      <div class="chips" id="statusChips">
+        <button class="chip active" data-value="">ทุกสถานะ <span class="count" data-count=""></span></button>
+        <button class="chip chip-active" data-value="ใช้งาน">● ใช้งาน <span class="count" data-count="ใช้งาน"></span></button>
+        <button class="chip chip-inactive" data-value="พ้นสภาพ">● พ้นสภาพ <span class="count" data-count="พ้นสภาพ"></span></button>
+      </div>
+
+      <!-- ปุ่มเปิดโหมดเลือกหลายคน เพื่อลบพร้อมกัน -->
+      <button class="btn-select-mode" id="btnSelectMode"><i class="bi bi-check2-square me-1"></i>เลือกหลายคน</button>
+    </div>
+
+    <!-- ===== ตารางรายชื่อ (จอใหญ่) ===== -->
+    <div class="panel d-none d-md-block">
+      <div class="table-responsive">
+        <table class="table">
+          <thead>
+            <tr>
+              <th class="select-col d-none"><input type="checkbox" class="form-check-input" id="selectAllTable" aria-label="เลือกทั้งหมด"></th>
+              <th>#</th>
+              <th>รหัสนักศึกษา</th>
+              <th>ชื่อ-นามสกุล</th>
+              <th>คณะ/สาขา</th>
+              <th>ตำแหน่ง</th>
+              <th>สถานะ</th>
+              <th class="text-center">จัดการ</th>
+            </tr>
+          </thead>
+          <tbody id="memberTableBody"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- ===== รายการแบบการ์ด (มือถือ) ===== -->
+    <div class="d-md-none d-grid gap-2" id="memberCards"></div>
+    </section>
+
+    <!-- ================= หน้า 2: เช็คชื่อประจำวัน ================= -->
+    <section id="viewAttendance" class="d-none">
+      <div class="search-card mb-3">
+        <!-- เลือกวันที่ -->
+        <div class="att-date">
+          <button class="btn-icon btn-view" id="attPrev" aria-label="วันก่อนหน้า"><i class="bi bi-chevron-left"></i></button>
+          <div class="att-date-mid">
+            <div class="att-date-label" id="attDateLabel"></div>
+            <input type="date" id="attDate" class="form-control att-date-input" aria-label="เลือกวันที่">
+          </div>
+          <button class="btn-icon btn-view" id="attNext" aria-label="วันถัดไป"><i class="bi bi-chevron-right"></i></button>
+        </div>
+        <div class="text-center"><button class="btn btn-link btn-sm att-today" id="attToday">กลับไปวันนี้</button></div>
+
+        <!-- สรุปของวัน -->
+        <div class="att-summary" id="attSummary"></div>
+        <div class="att-progress" id="attProgress"></div>
+        <div class="att-progress-text" id="attProgressText"></div>
+
+        <!-- ค้นหา / กรอง -->
+        <div class="search-box mt-3">
+          <i class="bi bi-search"></i>
+          <input type="search" id="attSearch" class="form-control" placeholder="ค้นหาชื่อ หรือรหัสนักศึกษา">
+        </div>
+        <div class="chips" id="attChips">
+          <button class="chip active" data-value="">ทั้งหมด</button>
+          <button class="chip" data-value="none">ยังไม่เช็ค</button>
+          <button class="chip" data-value="มา">มา</button>
+          <button class="chip" data-value="สาย">สาย</button>
+          <button class="chip" data-value="ลา">ลา</button>
+          <button class="chip" data-value="ขาด">ขาด</button>
+        </div>
+        <div class="d-flex flex-wrap gap-2">
+          <button class="btn-select-mode" id="attRestPresent"><i class="bi bi-check2-all me-1"></i>ที่เหลือ = มา</button>
+          <button class="btn-select-mode" id="attRestAbsent"><i class="bi bi-x-circle me-1"></i>ที่เหลือ = ขาด</button>
+        </div>
+      </div>
+
+      <!-- รายชื่อสำหรับเช็ค (เฉพาะสมาชิกที่สถานะ "ใช้งาน") -->
+      <div class="att-list" id="attList"></div>
+
+      <!-- สรุปการเข้าร่วมของแต่ละคน -->
+      <div class="panel stats-panel mt-3">
+        <h2 class="stats-title">สรุปการเข้าร่วม <small id="attStatsDays"></small></h2>
+        <div id="attStats"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===== ปุ่มลอยเพิ่มสมาชิก (มือถือ) ===== -->
+  <button class="btn btn-accent fab d-md-none" id="btnAddFab" aria-label="เพิ่มสมาชิก"><i class="bi bi-plus-lg"></i></button>
+
+  <!-- ===== Modal ฟอร์มเพิ่ม/แก้ไขสมาชิก ===== -->
+  <div class="modal fade" id="memberModal" tabindex="-1">
+    <div class="modal-dialog modal-lg modal-fullscreen-sm-down modal-dialog-scrollable">
+      <form class="modal-content" id="memberForm" novalidate>
+        <div class="modal-header">
+          <h5 class="modal-title fw-bold" id="memberModalTitle">เพิ่มสมาชิก</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="ปิด"></button>
+        </div>
+        <div class="modal-body">
+          <!-- เก็บ id ไว้ (ว่าง = เพิ่มใหม่, มีค่า = แก้ไข) -->
+          <input type="hidden" id="memberId">
+          <div class="row g-3">
+            <div class="col-md-6">
+              <label class="form-label" for="studentId">รหัสนักศึกษา</label>
+              <input type="text" class="form-control" id="studentId" inputmode="numeric" required>
+              <div class="invalid-feedback" id="studentIdFeedback">กรุณากรอกรหัสนักศึกษา</div>
+            </div>
+            <div class="col-md-6">
+              <label class="form-label" for="fullName">ชื่อ-นามสกุล</label>
+              <input type="text" class="form-control" id="fullName" required>
+              <div class="invalid-feedback">กรุณากรอกชื่อ-นามสกุล</div>
+            </div>
+            <div class="col-md-6">
+              <label class="form-label" for="faculty">คณะ/สาขา</label>
+              <input type="text" class="form-control" id="faculty" required>
+              <div class="invalid-feedback">กรุณากรอกคณะ/สาขา</div>
+            </div>
+            <div class="col-md-6">
+              <label class="form-label" for="phone">เบอร์โทร</label>
+              <input type="tel" class="form-control" id="phone" inputmode="tel" required>
+              <div class="invalid-feedback">กรุณากรอกเบอร์โทร</div>
+            </div>
+            <div class="col-md-6">
+              <label class="form-label" for="email">อีเมล</label>
+              <input type="email" class="form-control" id="email" inputmode="email" required>
+              <div class="invalid-feedback">กรุณากรอกอีเมลให้ถูกต้อง</div>
+            </div>
+            <div class="col-md-6">
+              <label class="form-label" for="joinedDate">วันที่สมัคร</label>
+              <input type="date" class="form-control" id="joinedDate" required>
+              <div class="invalid-feedback">กรุณาเลือกวันที่สมัคร</div>
+            </div>
+            <div class="col-6">
+              <label class="form-label" for="position">ตำแหน่ง</label>
+              <select class="form-select" id="position" required>
+                <option value="">เลือก</option>
+                <option value="ประธาน">ประธาน</option>
+                <option value="รองประธาน">รองประธาน</option>
+                <option value="สมาชิก">สมาชิก</option>
+              </select>
+              <div class="invalid-feedback">กรุณาเลือกตำแหน่ง</div>
+            </div>
+            <div class="col-6">
+              <label class="form-label" for="status">สถานะ</label>
+              <select class="form-select" id="status" required>
+                <option value="">เลือก</option>
+                <option value="ใช้งาน">ใช้งาน</option>
+                <option value="พ้นสภาพ">พ้นสภาพ</option>
+              </select>
+              <div class="invalid-feedback">กรุณาเลือกสถานะ</div>
+            </div>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-light-round" data-bs-dismiss="modal">ยกเลิก</button>
+          <button type="submit" class="btn btn-primary"><i class="bi bi-check-lg me-1"></i>บันทึก</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ===== Modal แสดงรายละเอียดสมาชิก ===== -->
+  <div class="modal fade" id="viewModal" tabindex="-1">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title fw-bold">รายละเอียดสมาชิก</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="ปิด"></button>
+        </div>
+        <div class="modal-body" id="viewModalBody"></div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-light-round w-100" data-bs-dismiss="modal">ปิด</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== Modal ยืนยันการลบ ===== -->
+  <div class="modal fade" id="deleteModal" tabindex="-1">
+    <div class="modal-dialog modal-dialog-centered modal-sm">
+      <div class="modal-content text-center p-2">
+        <div class="modal-body">
+          <div class="delete-icon">
+            <i class="bi bi-trash3"></i>
+          </div>
+          <h5 class="fw-bold">ยืนยันการลบ</h5>
+          <p class="mb-1">ต้องการลบ <strong id="deleteName"></strong> ใช่หรือไม่?</p>
+          <div class="small text-muted mb-1" id="deleteList"></div>
+          <div class="text-muted small">การลบไม่สามารถย้อนกลับได้</div>
+        </div>
+        <div class="d-flex gap-2 px-3 pb-3">
+          <button type="button" class="btn btn-light-round flex-fill" data-bs-dismiss="modal">ยกเลิก</button>
+          <button type="button" class="btn btn-danger rounded-pill flex-fill" id="btnConfirmDelete">ลบ</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== แถบด้านล่างตอนเลือกหลายคน ===== -->
+  <div class="bulk-bar d-none" id="bulkBar">
+    <div class="container d-flex align-items-center gap-2">
+      <button class="btn btn-light-round" id="btnSelectAll" aria-label="เลือกทั้งหมด"><i class="bi bi-check2-all"></i><span class="d-none d-sm-inline ms-1" id="selectAllLabel">เลือกทั้งหมด</span></button>
+      <span class="flex-fill fw-semibold" id="selectedText">เลือกแล้ว 0 คน</span>
+      <button class="btn btn-light-round" id="btnCancelSelect" aria-label="ยกเลิก"><i class="bi bi-x-lg"></i><span class="d-none d-sm-inline ms-1">ยกเลิก</span></button>
+      <button class="btn btn-danger rounded-pill" id="btnBulkDelete" disabled><i class="bi bi-trash me-1"></i>ลบ</button>
+    </div>
+  </div>
+
+  <!-- ===== พื้นที่แสดงข้อความแจ้งเตือน (Toast) ===== -->
+  <div class="toast-container position-fixed top-0 start-50 translate-middle-x p-3" id="toastContainer"></div>
+
+  <!-- Bootstrap JS และไฟล์ระบบ -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="app.js"></script>
+  <script src="attendance.js"></script>
+</body>
+</html>

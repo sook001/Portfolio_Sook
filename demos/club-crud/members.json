@@ -1,0 +1,222 @@
+[
+  {
+    "id": "1765000000001",
+    "studentId": "6501001",
+    "fullName": "ธนกร ศรีสวัสดิ์",
+    "faculty": "วิศวกรรมศาสตร์ / วิศวกรรมคอมพิวเตอร์",
+    "phone": "0812345601",
+    "email": "thanakorn.s@example.com",
+    "position": "ประธาน",
+    "status": "ใช้งาน",
+    "joinedDate": "2024-06-10"
+  },
+  {
+    "id": "1765000000002",
+    "studentId": "6501015",
+    "fullName": "กมลชนก วงศ์ไทย",
+    "faculty": "เทคโนโลยีสารสนเทศ / เทคโนโลยีสารสนเทศ",
+    "phone": "0812345602",
+    "email": "kamonchanok.w@example.com",
+    "position": "รองประธาน",
+    "status": "ใช้งาน",
+    "joinedDate": "2024-06-12"
+  },
+  {
+    "id": "1765000000003",
+    "studentId": "6502008",
+    "fullName": "ภานุวัฒน์ แก้วมณี",
+    "faculty": "วิทยาศาสตร์ / วิทยาการคอมพิวเตอร์",
+    "phone": "0812345603",
+    "email": "panuwat.k@example.com",
+    "position": "รองประธาน",
+    "status": "ใช้งาน",
+    "joinedDate": "2024-06-12"
+  },
+  {
+    "id": "1765000000004",
+    "studentId": "6502033",
+    "fullName": "ศิริพร ทองดี",
+    "faculty": "เทคโนโลยีสารสนเทศ / เครือข่ายคอมพิวเตอร์",
+    "phone": "0812345604",
+    "email": "siriporn.t@example.com",
+    "position": "สมาชิก",
+    "status": "ใช้งาน",
+    "joinedDate": "2024-06-20"
+  },
+  {
+    "id": "1765000000005",
+    "studentId": "6503012",
+    "fullName": "อนุชา บุญมา",
+    "faculty": "วิศวกรรมศาสตร์ / วิศวกรรมไฟฟ้า",
+    "phone": "0812345605",
+    "email": "anucha.b@example.com",
+    "position": "สมาชิก",
+    "status": "ใช้งาน",
+    "joinedDate": "2024-07-01"
+  },
+  {
+    "id": "1765000000006",
+    "studentId": "6503027",
+    "fullName": "ชลธิชา พรหมมา",
+    "faculty": "วิทยาศาสตร์ / วิทยาการคอมพิวเตอร์",
+    "phone": "0812345606",
+    "email": "chonticha.p@example.com",
+    "position": "สมาชิก",
+    "status": "ใช้งาน",
+    "joinedDate": "2024-07-03"
+  },
+  {
+    "id": "1765000000007",
+    "studentId": "6504004",
+    "fullName": "กิตติพัฒน์ จันทร์เพ็ญ",
+    "faculty": "เทคโนโลยีสารสนเทศ / เทคโนโลยีสารสนเทศ",
+    "phone": "0812345607",
+    "email": "kittipat.j@example.com",
+    "position": "สมาชิก",
+    "status": "พ้นสภาพ",
+    "joinedDate": "2024-07-05"
+  },
+  {
+    "id": "1765000000008",
+    "studentId": "6504019",
+    "fullName": "ปวีณา สุขเจริญ",
+    "faculty": "บริหารธุรกิจ / ระบบสารสนเทศทางธุรกิจ",
+    "phone": "0812345608",
+    "email": "paweena.s@example.com",
+    "position": "สมาชิก",
+    "status": "ใช้งาน",
+    "joinedDate": "2024-07-15"
+  },
+  {
+    "id": "1765000000009",
+    "studentId": "6505031",
+    "fullName": "วรวิทย์ ใจกล้า",
+    "faculty": "ครุศาสตร์อุตสาหกรรม / คอมพิวเตอร์ศึกษา",
+    "phone": "0812345609",
+    "email": "worawit.j@example.com",
+    "position": "สมาชิก",
+    "status": "ใช้งาน",
+    "joinedDate": "2024-08-01"
+  },
+  {
+    "id": "1765000000010",
+    "studentId": "6505044",
+    "fullName": "นภัสสร มั่นคง",
+    "faculty": "วิศวกรรมศาสตร์ / วิศวกรรมคอมพิวเตอร์",
+    "phone": "0812345610",
+    "email": "napatsorn.m@example.com",
+    "position": "สมาชิก",
+    "status": "ใช้งาน",
+    "joinedDate": "2024-08-08"
+  },
+  {
+    "id": "1765000000011",
+    "studentId": "6601007",
+    "fullName": "ธีรภัทร เรืองศรี",
+    "faculty": "เทคโนโลยีสารสนเทศ / เครือข่ายคอมพิวเตอร์",
+    "phone": "0812345611",
+    "email": "teerapat.r@example.com",
+    "position": "สมาชิก",
+    "status": "ใช้งาน",
+    "joinedDate": "2025-06-14"
+  },
+  {
+    "id": "1765000000012",
+    "studentId": "6601022",
+    "fullName": "สุภาวดี นาคสวัสดิ์",
+    "faculty": "วิทยาศาสตร์ / วิทยาการคอมพิวเตอร์",
+    "phone": "0812345612",
+    "email": "supawadee.n@example.com",
+    "position": "สมาชิก",
+    "status": "ใช้งาน",
+    "joinedDate": "2025-06-14"
+  },
+  {
+    "id": "1765000000013",
+    "studentId": "6602010",
+    "fullName": "ณัฐวุฒิ ประเสริฐสุข",
+    "faculty": "วิศวกรรมศาสตร์ / วิศวกรรมอิเล็กทรอนิกส์",
+    "phone": "0812345613",
+    "email": "nattawut.p@example.com",
+    "position": "สมาชิก",
+    "status": "ใช้งาน",
+    "joinedDate": "2025-06-18"
+  },
+  {
+    "id": "1765000000014",
+    "studentId": "6602036",
+    "fullName": "พิชชาพร แสงอรุณ",
+    "faculty": "เทคโนโลยีสารสนเทศ / เทคโนโลยีสารสนเทศ",
+    "phone": "0812345614",
+    "email": "pitchaporn.s@example.com",
+    "position": "สมาชิก",
+    "status": "พ้นสภาพ",
+    "joinedDate": "2025-06-20"
+  },
+  {
+    "id": "1765000000015",
+    "studentId": "6603005",
+    "fullName": "จิรายุ ศักดิ์ดี",
+    "faculty": "ครุศาสตร์อุตสาหกรรม / คอมพิวเตอร์ศึกษา",
+    "phone": "0812345615",
+    "email": "jirayu.s@example.com",
+    "position": "สมาชิก",
+    "status": "ใช้งาน",
+    "joinedDate": "2025-07-02"
+  },
+  {
+    "id": "1765000000016",
+    "studentId": "6603018",
+    "fullName": "เบญจมาศ คำแก้ว",
+    "faculty": "บริหารธุรกิจ / ระบบสารสนเทศทางธุรกิจ",
+    "phone": "0812345616",
+    "email": "benjamas.k@example.com",
+    "position": "สมาชิก",
+    "status": "ใช้งาน",
+    "joinedDate": "2025-07-09"
+  },
+  {
+    "id": "1765000000017",
+    "studentId": "6701003",
+    "fullName": "ศุภกร พงษ์พันธ์",
+    "faculty": "วิศวกรรมศาสตร์ / วิศวกรรมคอมพิวเตอร์",
+    "phone": "0812345617",
+    "email": "supakorn.p@example.com",
+    "position": "สมาชิก",
+    "status": "ใช้งาน",
+    "joinedDate": "2026-06-15"
+  },
+  {
+    "id": "1765000000018",
+    "studentId": "6701024",
+    "fullName": "รัตนาภรณ์ อินทร์แก้ว",
+    "faculty": "วิทยาศาสตร์ / วิทยาการคอมพิวเตอร์",
+    "phone": "0812345618",
+    "email": "rattanaporn.i@example.com",
+    "position": "สมาชิก",
+    "status": "ใช้งาน",
+    "joinedDate": "2026-06-15"
+  },
+  {
+    "id": "1765000000019",
+    "studentId": "6702011",
+    "fullName": "ปฏิภาณ ชัยมงคล",
+    "faculty": "เทคโนโลยีสารสนเทศ / เครือข่ายคอมพิวเตอร์",
+    "phone": "0812345619",
+    "email": "patipan.c@example.com",
+    "position": "สมาชิก",
+    "status": "ใช้งาน",
+    "joinedDate": "2026-06-22"
+  },
+  {
+    "id": "1765000000020",
+    "studentId": "6702029",
+    "fullName": "อรอุมา ทรัพย์สมบูรณ์",
+    "faculty": "วิศวกรรมศาสตร์ / วิศวกรรมไฟฟ้า",
+    "phone": "0812345620",
+    "email": "onuma.s@example.com",
+    "position": "สมาชิก",
+    "status": "ใช้งาน",
+    "joinedDate": "2026-07-01"
+  }
+]

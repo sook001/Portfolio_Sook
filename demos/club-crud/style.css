@@ -1,0 +1,289 @@
+/* ===================================================
+   style.css : ตกแต่งหน้าเว็บระบบสมาชิกชมรมซ่อมคอม IT
+   =================================================== */
+
+/* ===== ชุดสี 60-30-10 อิงจากโลโก้ชมรม =====
+   60% สีพื้น  : เทาอ่อน #EEEEF0 และขาว ใช้เป็นพื้นหลังทั้งหน้า การ์ด ตาราง และหน้าต่าง Modal
+   30% สีหลัก : แดง #BD1514 ใช้กับแถบด้านบน หัวตาราง ปุ่มบันทึก ชิปที่เลือก ป้ายประธาน
+   10% สีเน้น : เทา #94959A ใช้กับเส้นขอบ ป้ายสมาชิก ไอคอน และรูปโปรไฟล์ (เหมือนกล่อง IT ในโลโก้) */
+:root {
+  --red: #BD1514;          /* 30% */
+  --red-dark: #8f0f0e;
+  --red-deep: #a51211;
+  --red-soft: #fbe9e9;
+  --white: #ffffff;        /* 60% */
+  --bg: #EEEEF0;           /* 60% พื้นหลัง */
+  --grey: #94959A;         /* 10% */
+  --grey-light: #E6E7E9;   /* 10% */
+  --grey-dark: #5f6066;
+  --ink: #26262a;          /* ตัวอักษรบนพื้นขาว */
+  --radius: 18px;
+
+  /* ปรับค่าของ Bootstrap ให้เข้ากับโลโก้ */
+  --bs-primary: var(--red);
+  --bs-primary-rgb: 189, 21, 20;
+  --bs-link-color: var(--red);
+  --bs-border-color: var(--grey-light);
+  --bs-border-radius: 12px;
+  --bs-border-radius-lg: var(--radius);
+  --bs-body-font-family: 'Sarabun', sans-serif;
+  --bs-body-color: var(--ink);
+}
+
+body {
+  font-family: 'Sarabun', sans-serif;
+  color: var(--ink);
+  padding-bottom: 96px;
+  min-height: 100vh;
+  /* พื้นหลังเทาอ่อน มีลายจุดเทาจาง ๆ */
+  background:
+    radial-gradient(rgba(148, 149, 154, .18) 1px, transparent 1px) 0 0 / 22px 22px,
+    var(--bg);
+}
+
+/* ----- แถบด้านบน ----- */
+.app-bar {
+  background: var(--red);
+  color: #fff;
+  border-radius: 0 0 28px 28px;
+  padding: 18px 0 52px;
+}
+.app-bar h1 { font-size: 1.35rem; font-weight: 700; margin: 0; }
+.app-bar small { opacity: .85; }
+.logo { width: 52px; height: 52px; border-radius: 50%; border: 3px solid var(--grey); background: #fff; flex: none; }
+.btn-glass {
+  background: rgba(255, 255, 255, .15); color: #fff; border: 0;
+  border-radius: 999px; min-height: 44px; padding: 0 16px;
+}
+.btn-glass:hover, .btn-glass:focus { background: rgba(255, 255, 255, .28); color: #fff; }
+
+/* ----- กล่องค้นหาที่ลอยทับแถบด้านบน ----- */
+.search-card {
+  background: var(--white); border-radius: var(--radius);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, .08);
+  margin-top: -36px; padding: 14px;
+}
+.search-box { position: relative; }
+.search-box i { position: absolute; left: 16px; top: 50%; transform: translateY(-50%); color: var(--grey); }
+.search-box input {
+  padding-left: 44px; min-height: 48px; border-radius: 999px;
+  background: #f4f4f5; border: 1px solid var(--grey-light); font-size: 16px;
+}
+.search-box input:focus { background: #fff; border-color: var(--red); box-shadow: 0 0 0 .2rem rgba(189, 21, 20, .15); }
+
+/* ชิปกรองตำแหน่ง เลื่อนแนวนอนได้บนมือถือ */
+.chips { display: flex; gap: 8px; overflow-x: auto; padding-top: 12px; scrollbar-width: none; }
+.chips::-webkit-scrollbar { display: none; }
+.chip {
+  flex: none; border: 1px solid var(--grey-light); background: #fff; color: var(--grey-dark);
+  border-radius: 999px; min-height: 40px; padding: 0 16px; font-weight: 600;
+}
+.chip.active { background: var(--red); border-color: var(--red); color: #fff; }
+.filter-label { font-size: .8rem; font-weight: 600; color: var(--grey-dark); margin: 10px 0 -6px 4px; }
+.chip .count { font-weight: 400; opacity: .75; }
+.chip-active { color: #1f7a3a; }
+.chip-inactive { color: var(--grey-dark); }
+.chip-active.active, .chip-inactive.active { color: #fff; }
+
+/* ----- ปุ่มเพิ่มสมาชิก: วงกลมขาวขอบเทาเหมือนโลโก้ ----- */
+.btn-accent { background: #fff; color: var(--red); border: 2px solid var(--grey); font-weight: 700; border-radius: 999px; }
+.btn-accent:hover, .btn-accent:focus { background: var(--grey-light); color: var(--red-dark); border-color: var(--grey); }
+
+/* ----- ตาราง (จอใหญ่) ----- */
+.panel { background: var(--white); border-radius: var(--radius); box-shadow: 0 4px 16px rgba(0, 0, 0, .06); overflow: hidden; }
+.table { margin: 0; --bs-table-hover-bg: #faf4f4; }
+.table thead th { background: var(--red); color: #fff; border: 0; font-weight: 700; padding: 14px 12px; }
+.table td { vertical-align: middle; padding: 12px; border-color: var(--grey-light); }
+
+/* ปุ่มไอคอนกลม */
+.btn-icon {
+  width: 40px; height: 40px; border-radius: 50%; border: 0;
+  display: inline-flex; align-items: center; justify-content: center; font-size: 1.05rem;
+}
+.btn-view { background: var(--grey-light); color: var(--grey-dark); }
+.btn-edit { background: var(--grey-light); color: var(--ink); }
+.btn-del  { background: var(--red-soft); color: var(--red); }
+.btn-icon:hover { filter: brightness(.93); }
+
+/* ----- การ์ดสมาชิก (มือถือ) ----- */
+#memberCards { grid-template-columns: minmax(0, 1fr); }
+.member-card {
+  background: var(--white); border-radius: var(--radius); padding: 14px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, .06);
+  display: flex; gap: 12px; align-items: center;
+}
+.avatar {
+  flex: none; width: 48px; height: 48px; border-radius: 50%;
+  background: var(--grey-light); color: var(--grey-dark); border: 2px solid var(--grey);
+  display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 1.2rem;
+}
+.member-card .info { flex: 1; min-width: 0; }
+.member-card .name { font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.member-card .sub { color: var(--grey-dark); font-size: .875rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.member-card .actions { display: flex; gap: 6px; flex: none; }
+
+/* ป้ายตำแหน่ง/สถานะ */
+.tag { display: inline-block; border-radius: 999px; padding: 2px 10px; font-size: .8rem; font-weight: 600; }
+.tag-president { background: var(--red); color: #fff; }
+.tag-vice { background: var(--red-soft); color: var(--red); border: 1px solid #f0bcbc; }
+.tag-member { background: var(--grey-light); color: var(--grey-dark); }
+.tag-active { color: #1f7a3a; }
+.tag-inactive { color: var(--grey); }
+.tag-active::before, .tag-inactive::before { content: "● "; }
+
+/* ----- ปุ่มลอยเพิ่มสมาชิก (มือถือ) ----- */
+.fab {
+  position: fixed; right: 20px; bottom: calc(20px + env(safe-area-inset-bottom));
+  width: 60px; height: 60px; border-radius: 50%; font-size: 1.6rem;
+  border-width: 3px; box-shadow: 0 8px 20px rgba(0, 0, 0, .3); z-index: 1030;
+  display: flex; align-items: center; justify-content: center;
+}
+
+/* ----- Modal ----- */
+.modal-content { border: 0; border-radius: 24px; }
+.modal-header { border-bottom: 0; padding-bottom: 0; }
+.modal-footer { border-top: 0; }
+.form-control, .form-select { min-height: 48px; border-radius: 12px; font-size: 16px; border-color: var(--grey-light); }
+.form-control:focus, .form-select:focus { border-color: var(--red); box-shadow: 0 0 0 .2rem rgba(189, 21, 20, .15); }
+.form-label { font-weight: 600; margin-bottom: 4px; }
+.btn { min-height: 44px; }
+.btn-primary {
+  --bs-btn-bg: var(--red); --bs-btn-border-color: var(--red);
+  --bs-btn-hover-bg: var(--red-dark); --bs-btn-hover-border-color: var(--red-dark);
+  --bs-btn-active-bg: var(--red-dark);
+  border-radius: 999px; padding: 0 24px;
+}
+.btn-light-round { background: var(--grey-light); color: var(--ink); border: 0; border-radius: 999px; padding: 0 20px; }
+.btn-light-round:hover { background: #d6d7da; }
+
+/* บนมือถือ Modal แบบเต็มจอให้มุมบนโค้ง เหมือน bottom sheet */
+@media (max-width: 575.98px) {
+  .modal-fullscreen-sm-down .modal-content { border-radius: 24px 24px 0 0; margin-top: 12px; }
+  .modal-fullscreen-sm-down .modal-footer { position: sticky; bottom: 0; background: #fff; padding-bottom: calc(12px + env(safe-area-inset-bottom)); }
+  .modal-fullscreen-sm-down .modal-footer .btn { flex: 1; }
+}
+
+/* รายละเอียดสมาชิก */
+.detail-head { text-align: center; padding: 8px 0 16px; }
+.detail-head .avatar { width: 72px; height: 72px; font-size: 1.8rem; margin: 0 auto 8px; }
+.detail-list { background: #f6f6f7; border-radius: 16px; padding: 4px 16px; }
+.detail-row { display: flex; justify-content: space-between; gap: 12px; padding: 12px 0; border-bottom: 1px solid var(--grey-light); }
+.detail-row:last-child { border-bottom: 0; }
+.detail-row span:first-child { color: var(--grey-dark); flex: none; }
+.detail-row span:last-child { text-align: right; font-weight: 600; word-break: break-word; }
+
+/* ไอคอนถังขยะในหน้าต่างยืนยันการลบ */
+.delete-icon {
+  width: 64px; height: 64px; margin: 0 auto 16px; border-radius: 50%;
+  background: var(--red-soft); color: var(--red); font-size: 1.8rem;
+  display: flex; align-items: center; justify-content: center;
+}
+
+/* อื่น ๆ */
+.empty { text-align: center; color: var(--grey-dark); padding: 40px 16px; }
+.empty i { font-size: 2.5rem; color: var(--grey); }
+.toast-container { z-index: 1100; }
+.toast { border-radius: 14px; }
+.dropdown-menu { border: 0; border-radius: 14px; box-shadow: 0 8px 24px rgba(0, 0, 0, .18); }
+.dropdown-item { padding: 10px 16px; }
+
+/* ----- โหมดเลือกหลายคน ----- */
+.btn-select-mode {
+  margin-top: 12px; border: 1px dashed var(--grey); background: #fff; color: var(--grey-dark);
+  border-radius: 999px; min-height: 40px; padding: 0 16px; font-weight: 600;
+}
+.btn-select-mode.active { background: var(--ink); border: 1px solid var(--ink); color: #fff; }
+.select-col { width: 44px; }
+.form-check-input { width: 22px; height: 22px; cursor: pointer; }
+.form-check-input:checked { background-color: var(--red); border-color: var(--red); }
+.member-card .card-check { flex: none; margin: 0; }
+.member-card.selected { outline: 2px solid var(--red); background: #fff7f7; }
+tr.selected td { background: #fff3f3 !important; }
+/* แถบด้านล่างแสดงจำนวนที่เลือก */
+.bulk-bar {
+  position: fixed; left: 0; right: 0; bottom: 0; z-index: 1040;
+  background: #fff; box-shadow: 0 -6px 20px rgba(0, 0, 0, .12);
+  padding: 12px 0 calc(12px + env(safe-area-inset-bottom));
+}
+.bulk-bar .btn, .bulk-bar span { white-space: nowrap; }
+@media (max-width: 575.98px) { .bulk-bar .btn { padding: 0 14px; } .chip { padding: 0 13px; } }
+
+/* ===================================================
+   แท็บสลับหน้า สมาชิก / เช็คชื่อ
+   =================================================== */
+.view-tabs { display: flex; gap: 6px; margin-top: 14px; background: rgba(0, 0, 0, .15); padding: 4px; border-radius: 999px; width: fit-content; max-width: 100%; }
+.view-tab { border: 0; background: transparent; color: #fff; border-radius: 999px; min-height: 40px; padding: 0 16px; font-weight: 600; white-space: nowrap; }
+.view-tab[aria-selected="true"] { background: #fff; color: var(--red); }
+
+/* ===================================================
+   หน้าเช็คชื่อประจำวัน
+   =================================================== */
+/* สีของแต่ละสถานะ */
+.present { --c: #1f7a3a; --bgc: #e5f4ea; }
+.late    { --c: #a45f00; --bgc: #fdf0dc; }
+.leave   { --c: #3b5bab; --bgc: #e6ecfa; }
+.absent  { --c: var(--red); --bgc: var(--red-soft); }
+.none    { --c: var(--grey-dark); --bgc: var(--grey-light); }
+
+.att-date { display: flex; align-items: center; gap: 10px; }
+.att-date-mid { flex: 1; min-width: 0; text-align: center; }
+.att-date-label { font-weight: 700; font-size: 1.1rem; }
+.att-date-input { max-width: 190px; margin: 4px auto 0; min-height: 40px; text-align: center; }
+.att-today { color: var(--red); font-weight: 600; min-height: 32px; padding: 0 8px; }
+.att-date + div { margin-bottom: 4px; }
+
+.att-summary { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px; margin-top: 6px; }
+.att-box { background: var(--bgc); color: var(--c); border-radius: 14px; text-align: center; padding: 8px 4px; }
+.att-box b { display: block; font-size: 1.5rem; line-height: 1.1; }
+.att-box span { font-size: .8rem; font-weight: 600; }
+
+.att-progress { display: flex; height: 10px; border-radius: 999px; background: var(--grey-light); overflow: hidden; margin-top: 12px; }
+.att-progress i { display: block; background: var(--c); transition: width .3s; }
+.att-progress-text { font-size: .85rem; color: var(--grey-dark); margin-top: 4px; text-align: right; }
+
+/* รายชื่อสำหรับเช็ค: มือถือ 1 คอลัมน์ จอใหญ่ 2 คอลัมน์ */
+.att-list { display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; }
+@media (min-width: 992px) { .att-list { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.att-row {
+  background: #fff; border-radius: var(--radius); padding: 12px 14px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, .06); border-left: 6px solid var(--c);
+  display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 4px 12px; align-items: center;
+}
+.att-row .info { min-width: 0; }
+.att-row .name { font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.att-row .sub { color: var(--grey-dark); font-size: .85rem; }
+.att-row.none .avatar { opacity: .7; }
+.att-row:not(.none) .avatar { background: var(--bgc); color: var(--c); border-color: var(--c); }
+.att-btns { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; margin-top: 6px; }
+.att-btn {
+  min-height: 42px; border-radius: 12px; font-weight: 700;
+  border: 1.5px solid var(--grey-light); background: #fff; color: var(--c);
+}
+.att-btn:hover { background: var(--bgc); }
+.att-btn[aria-pressed="true"] { background: var(--c); border-color: var(--c); color: #fff; }
+.att-empty { grid-column: 1 / -1; background: #fff; border-radius: var(--radius); }
+
+/* สรุปการเข้าร่วม */
+.stats-panel { padding: 16px; }
+.stats-title { font-size: 1.1rem; font-weight: 700; margin-bottom: 8px; }
+.stats-title small { font-size: .8rem; font-weight: 400; color: var(--grey-dark); }
+.stat-row {
+  display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr) 64px;
+  gap: 12px; align-items: center; padding: 10px 0; border-bottom: 1px solid var(--grey-light);
+}
+.stat-row:last-child { border-bottom: 0; }
+.stat-name b { display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.stat-name small, .stat-rate small { display: block; color: var(--grey-dark); font-size: .78rem; font-weight: 400; }
+.stat-bar { height: 10px; background: var(--grey-light); border-radius: 999px; overflow: hidden; }
+.stat-bar i { display: block; height: 100%; border-radius: 999px; background: var(--grey); }
+.stat-bar i.good { background: #1f7a3a; }
+.stat-bar i.mid { background: #d08a12; }
+.stat-bar i.low { background: var(--red); }
+.stat-rate { text-align: right; font-weight: 700; }
+@media (max-width: 575.98px) {
+  .att-summary { gap: 6px; }
+  .att-box b { font-size: 1.25rem; }
+  .att-box span { font-size: .72rem; }
+  .stat-row { grid-template-columns: minmax(0, 1fr) 64px; }
+  .stat-bar { grid-column: 1 / -1; grid-row: 2; }
+}

@@ -21,6 +21,7 @@ Then open `http://localhost:8000`. Serving over HTTP is recommended so the embed
 - `demos/nanahoshi/` — copied Nanahoshi Nana website and its CSS/JavaScript/images
 - `demos/deskbuddy/` — browser simulation of the Windows app's timer and reminder interactions
 - `demos/daily-check/` — browser simulation with sample attendance records; it does not connect to Firebase
+- `demos/club-crud/` — club member management (CRUD) with a daily attendance check; data loads from `members.json` / `attendance.json` and is kept in the browser's localStorage. Source repository: https://github.com/sook001/Club_crud_IT
 - `projects/deskbuddy/` — copied Python application source, tests, and setup instructions
 - `projects/daily-check/` — original Firebase application source with its private configuration externalized
 
