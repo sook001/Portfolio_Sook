@@ -378,7 +378,7 @@ class PreviewEngineTests(unittest.TestCase):
                 self.assertNotIn("{", request.text, sid)
                 self.assertTrue(request.buttons, sid)
                 self.assertTrue(request.context.get("preview"), sid)
-                self.assertIn(request.kind, ("greeting", "meal", "break", "death", "night"), sid)
+                self.assertIn(request.kind, ("greeting", "meal", "break", "death", "recap", "night"), sid)
 
     def test_kinds_and_buttons_match_real_popups(self):
         e = self.engine

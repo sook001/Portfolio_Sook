@@ -48,8 +48,10 @@ DEFAULTS = {
         "max_asks": 2,
         "snooze_minutes": 60,
     },
-    # ตายซ้ำ ๆ (ใช้ได้เมื่อเกมมี death_log ใน games.json)
+    # ตายซ้ำ ๆ (ใช้ได้เมื่อเกมมี death_log หรือ events ใน games.json)
     "death_streak": {"count": 5, "window_minutes": 20, "snooze_minutes": 30},
+    # สรุปฆ่า/ตายหลังปิดเกม (รอสักพักเผื่อ Steam เขียนไฟล์ช้า และเลิกรอเมื่อเกิน expire_minutes)
+    "recap": {"enabled": True, "min_play_minutes": 10, "delay_seconds": 30, "expire_minutes": 10},
     # ข้อความถามที่ไม่มีใครตอบ จะปิดเองหลังกี่วินาที
     "question_timeout_seconds": 300,
     "greeting_timeout_seconds": 10,

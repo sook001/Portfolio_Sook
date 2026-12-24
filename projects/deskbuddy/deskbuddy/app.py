@@ -11,7 +11,7 @@ import logging
 import queue
 import time
 import tkinter as tk
-from datetime import datetime
+from datetime import datetime, timedelta
 from logging.handlers import RotatingFileHandler
 from pathlib import Path
 from tkinter import messagebox
@@ -24,6 +24,7 @@ from .messages import Personality
 from .minecraft_log import DeathLogWatcher
 from .settings_model import list_personalities
 from .settings_window import SettingsWindow
+from .steam_timeline import SteamTimelineWatcher
 from .storage import Stats
 from .ui import Popup, make_tray_icon_image
 
@@ -32,6 +33,25 @@ log = logging.getLogger("deskbuddy")
 POLL_MS = 1000
 SAVE_EVERY_SECONDS = 60
 PAUSE_MINUTES = 60
+
+
+def make_watcher(game):
+    """ตัวอ่านเหตุการณ์ของเกม หรือ None ถ้าเกมนี้ไม่ได้ตั้งไว้"""
+    events = game.events or {}
+    if events.get("source") == "steam_timeline":
+        try:
+            return SteamTimelineWatcher(
+                events["app_id"],
+                events.get("folder", ""),
+                events.get("death_words", ()),
+                events.get("kill_words", ()),
+            )
+        except (KeyError, TypeError, ValueError):
+            log.warning("เกม %s ตั้งค่า events ไม่ถูกต้อง ข้ามการนับฆ่า/ตาย", game.name)
+            return None
+    death_log = game.death_log or {}
+    player = str(death_log.get("player", "")).strip()
+    return DeathLogWatcher(death_log.get("path", ""), player) if player else None
 
 
 def _setup_logging(data_dir: Path) -> None:
@@ -66,6 +86,7 @@ class App:
         self.engine = Engine(self.cfg, self.stats, personality)
 
         self._prev_running = None
+        self._closed_at: dict = {}  # ชื่อเกม -> เวลาที่เพิ่งปิด
         self.watchers: dict = self._build_watchers({})
 
         self.commands: queue.Queue = queue.Queue()
@@ -177,13 +198,11 @@ class App:
         watchers: dict = {}
         running = self._prev_running or set()
         for game in self.games:
-            death_log = game.death_log or {}
-            player = str(death_log.get("player", "")).strip()
-            if not player:
+            fresh = make_watcher(game)
+            if fresh is None:
                 continue
-            fresh = DeathLogWatcher(death_log.get("path", ""), player)
             previous = old.get(game.name)
-            if previous is not None and previous.player == fresh.player and previous.path == fresh.path:
+            if previous is not None and previous.key == fresh.key:
                 watchers[game.name] = previous  # ไม่เปลี่ยน เก็บตำแหน่งที่อ่านค้างไว้
             else:
                 if game.name in running:
@@ -230,16 +249,22 @@ class App:
     def _update_watchers(self, running: set, now: datetime) -> None:
         first_scan = self._prev_running is None
         previous = self._prev_running or set()
+        for name in previous - running:
+            self._closed_at[name] = now
         for name, watcher in self.watchers.items():
             if name not in running:
-                continue
-            if name not in previous:
+                # บางแหล่งเขียนไฟล์ตอนเกมปิด จึงอ่านต่ออีกพัก
+                closed = self._closed_at.get(name)
+                grace = timedelta(minutes=self.cfg["recap"]["expire_minutes"])
+                if not watcher.reads_after_exit or closed is None or now - closed > grace:
+                    continue
+            elif name not in previous:
                 if first_scan:
                     watcher.seek_end()  # เกมเปิดอยู่ก่อนโปรแกรม: ข้ามของเก่า
                 else:
                     watcher.reset_start()  # เกมเพิ่งเปิด: log ใหม่
-            for _ in range(watcher.poll()):
-                self.engine.record_death(name, now)
+            for event in watcher.poll_events(now):
+                self.engine.record_event(name, event.kind, event.at)
 
     # ------------------------------------------------------------------
     # ป๊อปอัป

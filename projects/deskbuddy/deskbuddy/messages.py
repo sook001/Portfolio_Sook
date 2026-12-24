@@ -29,6 +29,7 @@ REQUIRED_CONTEXTS = (
     "reply_sleep",
     "reply_sleep_later",
 )
+# หมวดเสริม (ไม่บังคับ): "recap" ถ้าบุคลิกไม่มีหมวดนี้ จะไม่สรุปหลังปิดเกม
 
 
 class _SafeDict(dict):

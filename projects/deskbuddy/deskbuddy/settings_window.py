@@ -24,6 +24,7 @@ def _work_item(game: GameDef) -> dict:
         "processes": list(game.processes),
         "window_contains": game.window_contains,
         "death_log": copy.deepcopy(game.death_log),
+        "events": copy.deepcopy(game.events),
     }
 
 
@@ -270,7 +271,11 @@ class SettingsWindow:
             self.player_hint.config(text="ใช้ได้กับ Minecraft Java เท่านั้น (อ่านไฟล์ latest.log)")
         else:
             self.e_player.state(["disabled"])
-            self.player_hint.config(text="เกมนี้ยังไม่รองรับการนับจำนวนครั้งที่ตาย")
+            if item and item["events"]:
+                hint = "เกมนี้อ่านการฆ่าและตายจาก Steam Timeline ไม่ต้องใส่ชื่อตัวละคร"
+            else:
+                hint = "เกมนี้ยังไม่รองรับการนับจำนวนครั้งที่ตาย"
+            self.player_hint.config(text=hint)
 
     def _commit_form(self) -> bool:
         """เก็บค่าในฟอร์มกลับเข้ารายการ คืน False ถ้าค่าไม่ถูกต้อง (และแสดงข้อความแล้ว)"""
@@ -315,7 +320,7 @@ class SettingsWindow:
         while name.lower() in existing:
             n += 1
             name = f"{NEW_GAME_NAME} {n}"
-        self.work.append({"name": name, "processes": [], "window_contains": None, "death_log": None})
+        self.work.append({"name": name, "processes": [], "window_contains": None, "death_log": None, "events": None})
         self._refresh_list(select=len(self.work) - 1)
 
     def _delete_game(self) -> None:
@@ -444,6 +449,7 @@ class SettingsWindow:
                         processes=item["processes"],
                         window_contains=item["window_contains"],
                         death_log=copy.deepcopy(item["death_log"]),
+                        events=copy.deepcopy(item["events"]),
                     )
                 )
         except ValueError as exc:

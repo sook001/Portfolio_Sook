@@ -123,7 +123,7 @@ class ConfigAndDataFileTests(unittest.TestCase):
 class PersonalityTests(unittest.TestCase):
     def test_every_message_formats_cleanly(self):
         data = json.loads(PERSONALITY_FILE.read_text(encoding="utf-8"))
-        variables = {"game": "Minecraft", "duration": "2 ชั่วโมง", "count": 5, "name": "สุข"}
+        variables = {"game": "Minecraft", "duration": "2 ชั่วโมง", "count": 5, "name": "สุข", "kills": 3, "deaths": 2}
         for context, options in data["messages"].items():
             self.assertTrue(options, context)
             for text in options:

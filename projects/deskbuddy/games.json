@@ -9,6 +9,14 @@
     }
   },
   {
+    "name": "Deadlock",
+    "processes": ["deadlock.exe"],
+    "events": {
+      "source": "steam_timeline",
+      "app_id": 1422450
+    }
+  },
+  {
     "name": "Example Game",
     "processes": ["ExampleGame.exe"]
   }

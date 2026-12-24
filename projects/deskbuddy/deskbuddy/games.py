@@ -14,6 +14,7 @@ class GameDef:
     processes: list = field(default_factory=list)  # ชื่อ process (.exe) เปรียบเทียบแบบไม่สนตัวพิมพ์
     window_contains: str | None = None  # ถ้าระบุ ต้องมีหน้าต่างที่ชื่อมีข้อความนี้ด้วย (ใช้กับ javaw.exe)
     death_log: dict | None = None  # {"path": ..., "player": ...}
+    events: dict | None = None  # {"source": "steam_timeline", "app_id": ...}
 
 
 def load_games(path: Path) -> list:
@@ -34,6 +35,7 @@ def load_games(path: Path) -> list:
                 processes=[str(p).lower() for p in procs],
                 window_contains=item.get("window_contains"),
                 death_log=item.get("death_log"),
+                events=item.get("events"),
             )
         )
     return games
@@ -49,6 +51,8 @@ def game_to_dict(game: GameDef) -> dict:
         out["window_contains"] = game.window_contains
     if game.death_log is not None:
         out["death_log"] = dict(game.death_log)
+    if game.events is not None:
+        out["events"] = dict(game.events)
     return out
 
 

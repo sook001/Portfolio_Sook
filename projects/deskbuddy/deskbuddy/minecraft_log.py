@@ -11,7 +11,10 @@ from __future__ import annotations
 import os
 import re
 from collections import deque
+from datetime import datetime
 from pathlib import Path
+
+from .steam_timeline import GameEvent
 
 # วลีที่ตามหลังชื่อผู้เล่นในข้อความตายของเกม (ยังไม่ครบทุกแบบ เพิ่มเองได้)
 DEATH_PHRASES = (
@@ -60,11 +63,17 @@ _TAG_PREFIX_RE = re.compile(r"^(?:\[[A-Za-z ]+\] )+")  # [System] [CHAT] [Not Se
 
 
 class DeathLogWatcher:
+    reads_after_exit = False
+
     def __init__(self, path: str, player: str):
         self.path = Path(os.path.expandvars(os.path.expanduser(path)))
         self.player = player.strip()
         self.offset = 0
         self._recent = deque(maxlen=6)  # กันนับซ้ำ (โลกเดี่ยวเขียนทั้งฝั่ง server และ client)
+
+    @property
+    def key(self) -> tuple:
+        return ("death_log", self.path, self.player)
 
     @property
     def enabled(self) -> bool:
@@ -98,6 +107,9 @@ class DeathLogWatcher:
             return False
         self._recent.append(key)
         return True
+
+    def poll_events(self, now: datetime) -> list:
+        return [GameEvent("death", now) for _ in range(self.poll())]
 
     def poll(self) -> int:
         """คืนจำนวนครั้งที่ตายตั้งแต่ poll ครั้งก่อน"""

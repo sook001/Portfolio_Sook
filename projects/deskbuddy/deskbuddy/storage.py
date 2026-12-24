@@ -78,7 +78,7 @@ class Stats:
         for slot in [s for s in self.data["slots"] if s.split(":", 1)[0] < cutoff]:
             del self.data["slots"][slot]
         for game in self.data["games"].values():
-            for field in ("daily", "deaths_daily"):
+            for field in ("daily", "deaths_daily", "kills_daily"):
                 bucket = game.get(field, {})
                 for day in [d for d in bucket if d < cutoff]:
                     del bucket[day]
@@ -124,6 +124,15 @@ class Stats:
         iso = today.isoformat()
         game["deaths_daily"][iso] = game["deaths_daily"].get(iso, 0) + 1
         self.dirty = True
+
+    def add_kill(self, name: str, today: date) -> None:
+        kills = self._game(name).setdefault("kills_daily", {})  # ไฟล์สถิติเก่ายังไม่มีคีย์นี้
+        iso = today.isoformat()
+        kills[iso] = kills.get(iso, 0) + 1
+        self.dirty = True
+
+    def kills_today(self, name: str, today: date) -> int:
+        return self.data["games"].get(name, {}).get("kills_daily", {}).get(today.isoformat(), 0)
 
     def played_today(self, today: date) -> dict:
         """{ชื่อเกม: (วินาทีที่เล่นวันนี้, จำนวนครั้งที่ตายวันนี้)}"""
